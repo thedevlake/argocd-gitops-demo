@@ -1,0 +1,18 @@
+# Defines the local Kubernetes cluster managed by kind.
+apiVersion: kind.x-k8s.io/v1alpha4
+kind: Cluster
+
+# Cluster name. kind will create a context named kind-argocd-lab.
+name: argocd-lab
+
+# Define the Kubernetes nodes.
+nodes:
+  # Control plane: manages the Kubernetes cluster.
+  - role: control-plane
+
+    # Pin the Kubernetes node image for reproducibility.
+    image: kindest/node:v1.34.11@sha256:44e222ee2132dab25ff87301682f89eb82c7880ea3a1bf543bfe9708fd08d67d
+
+  # Worker: runs application workloads.
+  - role: worker
+    image: kindest/node:v1.34.11@sha256:44e222ee2132dab25ff87301682f89eb82c7880ea3a1bf543bfe9708fd08d67d
